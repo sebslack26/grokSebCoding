@@ -1,0 +1,69 @@
+{
+  "display_information": {
+    "name": "grokSebCoding",
+    "description": "Grok-powered coding agent that works in Slack code channels and pushes to GitHub",
+    "background_color": "#1a1a1a",
+    "long_description": "grokSebCoding is a coding agent powered by Grok. Mention it, DM it, use /code, or start a code task. It writes code in Slack code channels, publishes previews and diffs, and pushes finished work to the sebslack26 GitHub organization on request."
+  },
+  "features": {
+    "app_home": { "home_tab_enabled": true, "messages_tab_enabled": true, "messages_tab_read_only_enabled": false },
+    "bot_user": { "display_name": "grokSebCoding", "always_online": true },
+    "assistant_view": {
+      "assistant_description": "Write and review code with Grok in Slack code channels.",
+      "suggested_prompts": []
+    },
+    "slash_commands": [
+      {
+        "command": "/code",
+        "description": "Start a coding task with grokSebCoding",
+        "usage_hint": "<task> | reset | help",
+        "should_escape": false
+      }
+    ],
+    "shortcuts": [
+      {
+        "name": "New code task",
+        "type": "global",
+        "callback_id": "new_code_task",
+        "description": "Start a grokSebCoding code channel for a coding task"
+      }
+    ],
+    "code_channels": { "enabled": true }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "app_mentions:read",
+        "assistant:write",
+        "channels:history",
+        "channels:read",
+        "chat:write",
+        "chat:write.public",
+        "code_channels:manage",
+        "commands",
+        "files:read",
+        "groups:history",
+        "groups:read",
+        "im:history",
+        "reactions:write",
+        "users:read"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": [
+        "app_home_opened",
+        "app_mention",
+        "assistant_thread_context_changed",
+        "assistant_thread_started",
+        "message.im",
+        "message.session"
+      ]
+    },
+    "interactivity": { "is_enabled": true },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
+}
