@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grokSeb - AI Agent in Slack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #6366f1;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+
+        .nav-scrolled {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+        }
+
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .section-header {
+            font-size: 2.75rem;
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-slate-900/80 backdrop-blur-lg border-b border-slate-800">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-indigo-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-robot text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-3xl font-semibold tracking-tighter">grokSeb</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-x-8 text-sm">
+                    <a href="#features" class="hover:text-indigo-400 transition-colors">Features</a>
+                    <a href="#how" class="hover:text-indigo-400 transition-colors">How it works</a>
+                    <a href="#about" class="hover:text-indigo-400 transition-colors">About</a>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <a href="https://github.com/grokseb" target="_blank" 
+                       class="px-4 py-2 text-sm font-medium flex items-center gap-x-2 hover:bg-slate-800 transition-colors rounded-3xl border border-slate-700">
+                        <i class="fa-brands fa-github"></i>
+                        <span class="hidden sm:inline">GitHub</span>
+                    </a>
+                    <button onclick="window.location.href='#contact'" 
+                            class="px-5 py-2.5 bg-white text-slate-900 hover:bg-slate-200 transition-all font-semibold text-sm rounded-3xl flex items-center gap-x-2">
+                        <span>Get started</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="pt-20 hero-bg">
+        <div class="max-w-screen-xl mx-auto px-8 pt-16 pb-20">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-slate-800 border border-slate-700 text-sm mb-6">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="font-medium">Now available in Slack</span>
+                </div>
+                
+                <h1 class="section-header tracking-tighter text-white mb-4">
+                    Your AI teammate<br>that lives in Slack.
+                </h1>
+                
+                <p class="text-xl text-slate-400 max-w-md mb-8">
+                    grokSeb is an intelligent agent that helps your team directly inside Slack. 
+                    Built for speed, context, and delightful interactions.
+                </p>
+                
+                <div class="flex items-center gap-x-4">
+                    <button onclick="window.location.href='#contact'" 
+                            class="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 transition-colors text-white font-semibold rounded-3xl flex items-center gap-x-3 text-lg shadow-lg shadow-indigo-900/30">
+                        <span>Try grokSeb</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('demo-video').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-6 py-4 flex items-center gap-x-3 text-white font-medium border border-slate-700 hover:bg-slate-800 transition-colors rounded-3xl">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Watch demo</span>
+                    </button>
+                </div>
+                
+                <div class="mt-8 flex items-center gap-x-4 text-sm text-slate-400">
+                    <div class="flex -space-x-2">
+                        <div class="w-7 h-7 bg-slate-700 rounded-full border border-slate-800 ring-1 ring-offset-2 ring-offset-slate-950 ring-slate-800 overflow-hidden"><img src="https://i.pravatar.cc/28?img=28" alt=""></div>
+                        <div class="w-7 h-7 bg-slate-700 rounded-full border border-slate-800 ring-1 ring-offset-2 ring-offset-slate-950 ring-slate-800 overflow-hidden"><img src="https://i.pravatar.cc/28?img=47" alt=""></div>
+                        <div class="w-7 h-7 bg-slate-700 rounded-full border border-slate-800 ring-1 ring-offset-2 ring-offset-slate-950 ring-slate-800 overflow-hidden"><img src="https://i.pravatar.cc/28?img=32" alt=""></div>
+                    </div>
+                    <span>Trusted by 120+ teams</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div id="features" class="max-w-screen-xl mx-auto px-8 py-20">
+        <div class="max-w-xl mb-12">
+            <div class="text-indigo-400 font-semibold tracking-widest text-sm mb-3">CAPABILITIES</div>
+            <h2 class="section-header tracking-tighter">Everything you need,<br>right in your chat.</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Feature 1 -->
+            <div class="feature-card bg-slate-900 border border-slate-800 p-8 rounded-3xl">
+                <div class="w-12 h-12 flex items-center justify-center bg-indigo-900/30 text-indigo-400 rounded-2xl mb-6">
+                    <i class="fa-solid fa-search text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-2xl mb-3">Smart Search</h3>
+                <p class="text-slate-400">Instantly find messages, files, and context across all your Slack channels and threads.</p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="feature-card bg-slate-900 border border-slate-800 p-8 rounded-3xl">
+                <div class="w-12 h-12 flex items-center justify-center bg-indigo-900/30 text-indigo-400 rounded-2xl mb-6">
+                    <i class="fa-solid fa-code text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-2xl mb-3">Code Assistance</h3>
+                <p class="text-slate-400">Review code, generate snippets, and help with pull requests directly from Slack.</p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="feature-card bg-slate-900 border border-slate-800 p-8 rounded-3xl">
+                <div class="w-12 h-12 flex items-center justify-center bg-indigo-900/30 text-indigo-400 rounded-2xl mb-6">
+                    <i class="fa-solid fa-robot text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-2xl mb-3">Task Automation</h3>
+                <p class="text-slate-400">Schedule messages, create canvases, manage GitHub PRs, and run custom workflows.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- How it works -->
+    <div id="how" class="bg-slate-900 border-y border-slate-800 py-20">
+        <div class="max-w-screen-xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-x-12 items-center">
+                <div class="md:col-span-5 mb-12 md:mb-0">
+                    <div class="text-indigo-400 font-semibold tracking-widest text-sm mb-3">SIMPLE SETUP</div>
+                    <h2 class="section-header tracking-tighter mb-4">Get started in seconds.</h2>
+                    <p class="text-lg text-slate-400">No complex configuration. Just invite grokSeb to your workspace and start chatting.</p>
+                </div>
+                
+                <div class="md:col-span-7">
+                    <div class="space-y-6">
+                        <div class="flex gap-5">
+                            <div class="font-mono text-indigo-400 w-6 text-right flex-shrink-0 pt-1">01</div>
+                            <div>
+                                <div class="font-semibold mb-1">Invite to Slack</div>
+                                <div class="text-slate-400 text-sm">Add grokSeb to any channel or DM.</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="font-mono text-indigo-400 w-6 text-right flex-shrink-0 pt-1">02</div>
+                            <div>
+                                <div class="font-semibold mb-1">Mention @grokSeb</div>
+                                <div class="text-slate-400 text-sm">Ask anything — search history, create PRs, generate reports.</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="font-mono text-indigo-400 w-6 text-right flex-shrink-0 pt-1">03</div>
+                            <div>
+                                <div class="font-semibold mb-1">Get instant results</div>
+                                <div class="text-slate-400 text-sm">AI-powered assistance with full workspace context.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer / Contact -->
+    <div id="contact" class="max-w-screen-xl mx-auto px-8 py-20 text-center">
+        <div class="max-w-md mx-auto">
+            <h2 class="font-display text-5xl tracking-tighter mb-4">Ready to level up your Slack?</h2>
+            <p class="text-slate-400 mb-8">Join teams who use grokSeb every day.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="#" class="px-8 py-4 bg-white text-slate-950 hover:bg-slate-100 transition-colors font-semibold rounded-3xl inline-flex justify-center items-center gap-x-2">
+                    <span>Install from Slack App Directory</span>
+                </a>
+            </div>
+            
+            <div class="mt-8 text-xs text-slate-500">
+                Currently in private beta • <a href="#" class="hover:text-slate-400">Request access</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800 py-8">
+        <div class="max-w-screen-xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+            <div>© 2026 grokSeb. Built with ❤️ in Amsterdam.</div>
+            <div class="flex gap-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-slate-400">Privacy</a>
+                <a href="#" class="hover:text-slate-400">Terms</a>
+                <a href="#" class="hover:text-slate-400">Status</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
