@@ -1,8 +1,9 @@
 import time
 from datetime import datetime
 
-# Zones: name -> (limit, current_count)
-zones = {'Zone A': (10, 0), 'Zone B': (15, 0), 'Zone C': (20, 0)}
+# Configurable per-zone limits (cameras)
+LIMITS = {'Zone A': 10, 'Zone B': 15, 'Zone C': 20}
+zones = {z: (LIMITS[z], 0) for z in LIMITS}  # (limit, count)
 alerted = set()
 
 def simulate_counts():
@@ -17,11 +18,11 @@ def check_occupancy():
             now = datetime.now().strftime('%Y-%m-%d %H:%M')
             print(f"Occupancy Alert: {zone} has {count} people (limit {limit}) at {now}")
             print("[Acknowledge] [View camera]")
-        elif count <= limit and zone in alerted:
+        elif count < 0.9 * limit and zone in alerted:
             alerted.remove(zone)
             print(f"Back to normal for {zone}")
 
-for _ in range(4):
+for _ in range(5):
     simulate_counts()
     check_occupancy()
     time.sleep(0.5)
